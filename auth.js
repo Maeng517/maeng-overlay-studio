@@ -115,6 +115,20 @@ if (!new URLSearchParams(location.search).has("overlay")) {
     });
 
     async function showStudio(user) {
+      // app_metadata dikelola oleh admin/server, bukan oleh pengguna biasa.
+      // Role di sini mengatur tampilan; akses data tetap harus dilindungi RLS di Supabase.
+      const isAdmin = user?.app_metadata?.role === "admin";
+      const adminPanel = document.getElementById("admin");
+
+      // Sembunyikan panel secara default untuk semua akun non-admin.
+      if (adminPanel) {
+        adminPanel.classList.toggle("hidden", !isAdmin);
+        const adminTag = adminPanel.querySelector(".adminTop .tag");
+        if (adminTag && isAdmin) {
+          adminTag.textContent = "ADMIN AKTIF";
+        }
+      }
+
       gate.remove();
       if (document.getElementById("maeng-auth-bar")) return;
       const bar = document.createElement("div");
