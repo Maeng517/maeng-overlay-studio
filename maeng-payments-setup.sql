@@ -154,3 +154,10 @@ from auth.users
 where raw_app_meta_data ->> 'role' = 'admin'
 on conflict (user_id) do update
 set plan_code = 'premium_lifetime', active_until = null, updated_at = now();
+
+
+-- Browser-client privileges required by the RLS policies above. RLS still
+-- restricts rows and columns through policies/triggers; these grants alone
+-- do not bypass RLS.
+grant select, insert, update on public.transactions to authenticated;
+grant select on public.maeng_entitlements to authenticated;
