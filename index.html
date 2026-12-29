@@ -9,13 +9,80 @@
 button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:750}
 .top{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid #252b38;background:#0c1018}
 .brand{font-weight:950;letter-spacing:2px;font-size:19px}.brand span{color:var(--accent)}.tag{font-size:11px;color:#aab3c2;border:1px solid #343b49;border-radius:99px;padding:6px 10px}
-main{max-width:1240px;margin:32px auto;padding:0 22px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.eyebrow{color:var(--accent);font-size:11px;font-weight:900;letter-spacing:2px}.intro h1{font-size:clamp(27px,4vw,42px);margin:7px 0}.intro p{color:var(--muted);margin:0;max-width:620px;line-height:1.55}.layout{display:grid;grid-template-columns:1fr 1.08fr;gap:22px}.panel{background:var(--panel);border:1px solid #252d3b;border-radius:18px;padding:20px}.panel h2{font-size:16px;margin:0 0 15px}.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.theme{background:#1a2230;border:1px solid #30394a;color:#fff;padding:8px 5px;border-radius:12px;text-align:center}.theme.active{border:2px solid var(--accent);padding:7px 4px}.theme.is-locked{opacity:.72;position:relative}.theme.is-locked:after{content:"🔒 PREMIUM";display:block;font-size:9px;font-weight:900;color:#f2cf72;margin-top:5px}.theme.is-locked small{display:block}.swatch{height:48px;border-radius:8px;margin-bottom:7px;background:linear-gradient(135deg,#08090d 45%,var(--c) 46% 55%,#252a34 56%)}.theme small{font-size:10px}.field{margin:16px 0}.field label{display:block;font-size:12px;color:#c8cfda;margin-bottom:7px;font-weight:750}.field input[type=text],.field select{width:100%;background:#0c111a;color:#fff;border:1px solid #333d4e;border-radius:9px;padding:11px}.field input[type=file]{width:100%;color:#aeb8c8;font-size:12px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.colorline{display:flex;align-items:center;gap:12px}.colorline input{width:48px;height:38px;border:0;background:none}.sceneBtns{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.sceneBtns button{background:#202938;color:#d9e0ea;padding:10px 5px;font-size:11px}.sceneBtns button.active{background:var(--accent);color:#fff}.previewHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.live{font-size:10px;color:#ff7777;letter-spacing:1px}.preview{position:relative;aspect-ratio:9/16;width:min(100%,340px);margin:0 auto;overflow:hidden;border-radius:13px;background:radial-gradient(ellipse at 50% 44%,#252a34,#090b10 72%);border:1px solid #414957;display:flex;align-items:center;justify-content:center;text-align:center}.preview:before{content:"";position:absolute;inset:3%;border:2px solid var(--accent);clip-path:polygon(0 0,100% 0,100% 87%,88% 100%,0 100%);opacity:.8}.preview:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 50px,color-mix(in srgb,var(--accent) 5%,transparent) 51px 53px);pointer-events:none}.pbrand{position:absolute;top:8%;left:7%;font-weight:950;letter-spacing:2px;font-size:clamp(12px,2vw,18px);z-index:1}.pbrand span{color:var(--accent)}.pclock{position:absolute;right:7%;top:8%;font:700 12px monospace;color:var(--accent)}.hero{z-index:1;padding:10px}.logo{width:clamp(44px,11vw,100px);height:clamp(44px,11vw,100px);object-fit:contain;border-radius:50%;margin-bottom:8px;filter:drop-shadow(0 0 12px var(--accent))}.kicker{font-size:clamp(7px,1.1vw,12px);letter-spacing:3px;color:var(--accent);font-weight:900}.headline{font-size:clamp(30px,8vw,70px);line-height:.92;font-weight:1000;font-style:italic;margin:10px 0;text-shadow:3px 3px 0 #000;animation:pulse 2s infinite}.sub{font-size:clamp(8px,1.2vw,13px);color:#d0d4dc;letter-spacing:1px}.pfoot{position:absolute;bottom:8%;font-size:clamp(7px,1vw,11px);letter-spacing:2px;color:#c2c7d0;z-index:1}.preview .corner{position:absolute;width:13%;height:9%;border-color:var(--accent);border-style:solid;z-index:1}.c1{left:4%;top:5%;border-width:3px 0 0 3px}.c2{right:4%;top:5%;border-width:3px 3px 0 0}.c3{left:4%;bottom:5%;border-width:0 0 3px 3px}.c4{right:4%;bottom:5%;border-width:0 3px 3px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.primary{background:var(--accent);color:#fff}.secondary{background:#253044;color:#fff}.hint{font-size:11px;color:#8f9bad;line-height:1.5;margin:12px 0 0}.premium{margin-top:20px;border:1px solid #594b25;background:linear-gradient(110deg,#1a1b1d,#211c12);padding:15px;border-radius:14px;display:flex;justify-content:space-between;gap:15px;align-items:center}.premium strong{color:#f2cf72}.premium p{font-size:11px;color:#aeb5c1;margin:4px 0 0}.toast{font-size:12px;color:#a7f3c2;margin-top:10px;min-height:18px}
+main{max-width:1240px;margin:32px auto;padding:0 22px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.eyebrow{color:var(--accent);font-size:11px;font-weight:900;letter-spacing:2px}.intro h1{font-size:clamp(27px,4vw,42px);margin:7px 0}.intro p{color:var(--muted);margin:0;max-width:620px;line-height:1.55}.layout{display:grid;grid-template-columns:1fr 1.08fr;gap:22px}.panel{background:var(--panel);border:1px solid #252d3b;border-radius:18px;padding:20px}.panel h2{font-size:16px;margin:0 0 15px}.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.theme{background:#1a2230;border:1px solid #30394a;color:#fff;padding:8px 5px;border-radius:12px;text-align:center}.theme.active{border:2px solid var(--accent);padding:7px 4px}.swatch{height:48px;border-radius:8px;margin-bottom:7px;background:linear-gradient(135deg,#08090d 45%,var(--c) 46% 55%,#252a34 56%)}.theme small{font-size:10px}.field{margin:16px 0}.field label{display:block;font-size:12px;color:#c8cfda;margin-bottom:7px;font-weight:750}.field input[type=text],.field select{width:100%;background:#0c111a;color:#fff;border:1px solid #333d4e;border-radius:9px;padding:11px}.field input[type=file]{width:100%;color:#aeb8c8;font-size:12px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.colorline{display:flex;align-items:center;gap:12px}.colorline input{width:48px;height:38px;border:0;background:none}.sceneBtns{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.sceneBtns button{background:#202938;color:#d9e0ea;padding:10px 5px;font-size:11px}.sceneBtns button.active{background:var(--accent);color:#fff}.previewHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.live{font-size:10px;color:#ff7777;letter-spacing:1px}.preview{position:relative;aspect-ratio:9/16;width:min(100%,340px);margin:0 auto;overflow:hidden;border-radius:13px;background:radial-gradient(ellipse at 50% 44%,#252a34,#090b10 72%);border:1px solid #414957;display:flex;align-items:center;justify-content:center;text-align:center}.preview:before{content:"";position:absolute;inset:3%;border:2px solid var(--accent);clip-path:polygon(0 0,100% 0,100% 87%,88% 100%,0 100%);opacity:.8}.preview:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 50px,color-mix(in srgb,var(--accent) 5%,transparent) 51px 53px);pointer-events:none}.pbrand{position:absolute;top:8%;left:7%;font-weight:950;letter-spacing:2px;font-size:clamp(12px,2vw,18px);z-index:1}.pbrand span{color:var(--accent)}.pclock{position:absolute;right:7%;top:8%;font:700 12px monospace;color:var(--accent)}.hero{z-index:1;padding:10px}.logo{width:clamp(44px,11vw,100px);height:clamp(44px,11vw,100px);object-fit:contain;border-radius:50%;margin-bottom:8px;filter:drop-shadow(0 0 12px var(--accent))}.kicker{font-size:clamp(7px,1.1vw,12px);letter-spacing:3px;color:var(--accent);font-weight:900}.headline{font-size:clamp(30px,8vw,70px);line-height:.92;font-weight:1000;font-style:italic;margin:10px 0;text-shadow:3px 3px 0 #000;animation:pulse 2s infinite}.sub{font-size:clamp(8px,1.2vw,13px);color:#d0d4dc;letter-spacing:1px}.pfoot{position:absolute;bottom:8%;font-size:clamp(7px,1vw,11px);letter-spacing:2px;color:#c2c7d0;z-index:1}.preview .corner{position:absolute;width:13%;height:9%;border-color:var(--accent);border-style:solid;z-index:1}.c1{left:4%;top:5%;border-width:3px 0 0 3px}.c2{right:4%;top:5%;border-width:3px 3px 0 0}.c3{left:4%;bottom:5%;border-width:0 0 3px 3px}.c4{right:4%;bottom:5%;border-width:0 3px 3px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.primary{background:var(--accent);color:#fff}.secondary{background:#253044;color:#fff}.hint{font-size:11px;color:#8f9bad;line-height:1.5;margin:12px 0 0}.premium{margin-top:20px;border:1px solid #594b25;background:linear-gradient(110deg,#1a1b1d,#211c12);padding:15px;border-radius:14px;display:flex;justify-content:space-between;gap:15px;align-items:center}.premium strong{color:#f2cf72}.premium p{font-size:11px;color:#aeb5c1;margin:4px 0 0}.toast{font-size:12px;color:#a7f3c2;margin-top:10px;min-height:18px}
 @keyframes pulse{50%{text-shadow:3px 3px 0 #000,0 0 22px var(--accent)}}body.overlay{background:transparent}body.overlay .top,body.overlay main{display:none}body.overlay #stage{display:flex}#stage{display:none}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.intro{display:block}.themes{grid-template-columns:repeat(5,minmax(0,1fr))}.panel{padding:15px}}
 
 /* Membership & admin preview */
 .membership{margin-top:24px}.section-title{font-size:20px;margin:0 0 6px}.section-note{color:var(--muted);font-size:12px;margin:0 0 16px}.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.plan{background:#0d131d;border:1px solid #30394a;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:9px}.plan.featured{border-color:var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}.plan small{color:#aab4c4}.plan .price{font-size:24px;font-weight:950}.plan ul{padding-left:17px;margin:0;color:#c4ccda;font-size:11px;line-height:1.8;flex:1}.plan button{width:100%;margin-top:8px}.admin{margin-top:22px}.adminTop{display:flex;justify-content:space-between;align-items:center;gap:12px}.adminGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#0c111a;border:1px solid #293345;border-radius:12px;padding:14px}.stat small{color:#98a5b7;font-size:11px}.stat strong{display:block;font-size:20px;margin-top:6px}.notice{padding:12px;border-radius:10px;background:#201b10;border:1px solid #594b25;color:#e8d69e;font-size:11px;line-height:1.5;margin-top:14px}.adminTools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}
 @media(max-width:850px){.plans{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.plans{grid-template-columns:1fr}.adminGrid{grid-template-columns:1fr}}
+
+/* Premium overlay library */
+.premium-library{margin-top:22px}
+.premium-library .premium-intro{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:16px}
+.premium-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.premium-card{position:relative;overflow:hidden;min-width:0;text-align:left;padding:0;background:#0b1019;color:#f7f8fb;border:1px solid #30394a;border-radius:14px}
+.premium-card.active{outline:2px solid #d7b56d;border-color:#d7b56d}
+.premium-card:disabled{opacity:.55;cursor:not-allowed}
+.premium-art{height:132px;position:relative;overflow:hidden;display:grid;place-items:center}
+.premium-art:after{content:"";position:absolute;inset:0;pointer-events:none}
+.premium-art .art-word{position:relative;z-index:1;font-size:19px;font-weight:1000;letter-spacing:2px;text-align:center}
+.premium-card-copy{padding:11px}
+.premium-card-copy strong{display:block;font-size:12px}
+.premium-card-copy small{display:block;color:#98a5b7;font-size:10px;line-height:1.4;margin-top:5px}
+.premium-card[data-overlay="aurora"] .premium-art{background:radial-gradient(ellipse at 50% 100%,#216a71,#101b35 58%,#070d1c)}
+.premium-card[data-overlay="aurora"] .art-word{color:#c9fff0;text-shadow:0 0 18px #55e9c7}
+.premium-card[data-overlay="monolith"] .premium-art{background:linear-gradient(145deg,#292b2f,#090a0c 65%);color:#e7e0d2}
+.premium-card[data-overlay="monolith"] .art-word{font-family:Georgia,serif;font-weight:500;letter-spacing:5px;border-top:1px solid #b9a77c;border-bottom:1px solid #b9a77c;padding:9px}
+.premium-card[data-overlay="racer"] .premium-art{background:repeating-linear-gradient(135deg,#10151e 0 18px,#171f2d 18px 36px)}
+.premium-card[data-overlay="racer"] .art-word{font-style:italic;color:#ffbd55;transform:skew(-10deg);text-shadow:3px 3px #a52b20}
+.premium-card[data-overlay="botanical"] .premium-art{background:radial-gradient(ellipse at 50% 50%,#344c3c,#101d18 70%);color:#e4f0d9}
+.premium-card[data-overlay="botanical"] .art-word{font-family:Georgia,serif;font-style:italic;font-weight:500;letter-spacing:1px}
+.premium-card[data-overlay="holo"] .premium-art{background:linear-gradient(135deg,#0b1024,#281b4d 48%,#092b3b);color:#e7f5ff}
+.premium-card[data-overlay="holo"] .art-word{text-shadow:0 0 8px #7ce8ff,0 0 22px #b46cff}
+.premium-editor{margin-top:16px;padding:15px;border:1px solid #3c4658;border-radius:14px;background:#0b111b}
+.premium-editor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:16px;align-items:start}
+.premium-preview{position:relative;width:min(100%,300px);aspect-ratio:9/16;min-height:380px;margin:auto;overflow:hidden;border-radius:12px;background:#090d17;color:white}
+.premium-editor-logo{position:absolute;z-index:3;top:15%;left:50%;transform:translateX(-50%);width:54px;height:54px;object-fit:contain;border-radius:50%;filter:drop-shadow(0 0 10px var(--premium-accent))}.premium-preview .pv-brand{position:absolute;z-index:2;top:7%;left:8%;font-size:11px;font-weight:900;letter-spacing:2px}
+.premium-preview .pv-time{position:absolute;z-index:2;top:7%;right:8%;font:700 11px monospace}
+.premium-preview .pv-main{position:absolute;z-index:2;inset:30% 8% auto;text-align:center}
+.premium-preview .pv-kicker{font-size:9px;letter-spacing:3px;font-weight:900}
+.premium-preview .pv-title{font-size:clamp(30px,7vw,52px);font-weight:1000;line-height:.9;margin:14px 0;overflow-wrap:anywhere}
+.premium-preview .pv-sub{font-size:10px;line-height:1.5;opacity:.8}
+.premium-preview .pv-foot{position:absolute;z-index:2;bottom:7%;left:8%;right:8%;font-size:8px;letter-spacing:2px;text-align:center}
+.premium-preview[data-style="aurora"]{background:radial-gradient(ellipse at 50% 75%,#176d69 0,#132c3b 34%,#080d1b 72%)}
+.premium-preview[data-style="aurora"]:before{content:"";position:absolute;inset:18% -30% 30%;border:1px solid #7fffe0;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 40px #55e9c7}
+.premium-preview[data-style="aurora"] .pv-title{color:#baffec;text-shadow:0 0 22px #54e7c5}
+.premium-preview[data-style="monolith"]{background:linear-gradient(160deg,#33312d,#0b0b0c 55%,#201d18);font-family:Georgia,serif}
+.premium-preview[data-style="monolith"]:before{content:"";position:absolute;inset:5%;border:1px solid #ad9a70}
+.premium-preview[data-style="monolith"] .pv-main{inset:34% 10% auto}
+.premium-preview[data-style="monolith"] .pv-title{font-weight:500;letter-spacing:4px;color:#e5d6ae}
+.premium-preview[data-style="monolith"] .pv-kicker,.premium-preview[data-style="monolith"] .pv-time{color:#c7b27e}
+.premium-preview[data-style="racer"]{background:repeating-linear-gradient(135deg,#0c111a 0 24px,#171f2b 24px 48px)}
+.premium-preview[data-style="racer"]:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,#f0a33b22 38% 41%,transparent 41% 57%,#e3443822 57% 60%,transparent 60%)}
+.premium-preview[data-style="racer"] .pv-title{color:#ffbd55;font-style:italic;text-shadow:4px 4px #9c2b22}
+.premium-preview[data-style="racer"] .pv-kicker{color:#ff6b4a}
+.premium-preview[data-style="botanical"]{background:radial-gradient(ellipse at 50% 45%,#3a5941,#17271d 65%,#0b1510);font-family:Georgia,serif}
+.premium-preview[data-style="botanical"]:before,.premium-preview[data-style="botanical"]:after{content:"";position:absolute;width:75%;height:35%;left:12%;border:1px solid #c5d7a455;border-radius:100% 0 100% 0;transform:rotate(-25deg)}
+.premium-preview[data-style="botanical"]:after{transform:rotate(155deg);top:55%}
+.premium-preview[data-style="botanical"] .pv-title{font-weight:500;font-style:italic;color:#e4f0d9}
+.premium-preview[data-style="holo"]{background:linear-gradient(145deg,#080d20,#251746 48%,#073044)}
+.premium-preview[data-style="holo"]:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#8beaff18 21% 22%,transparent 23% 65%,#d4a1ff22 66% 67%,transparent 68%);border:1px solid #91d9ff}
+.premium-preview[data-style="holo"] .pv-title{color:#e4f5ff;text-shadow:0 0 10px #77dcff,0 0 25px #a46bff}
+.premium-preview[data-style="holo"] .pv-kicker{color:#8ceaff}
+.premium-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.premium-form-row input,.premium-form-row select{width:100%;padding:10px;border-radius:9px;border:1px solid #394456;background:#101824;color:white}
+.premium-form-field{margin:10px 0}
+.premium-form-field label{display:block;font-size:11px;color:#c8cfda;font-weight:750;margin-bottom:6px}
+.premium-links{margin-top:16px;border-top:1px solid #30394a;padding-top:13px}
+.premium-link-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #202a38;font-size:11px}
+.premium-link-row span{overflow-wrap:anywhere;color:#b9c3d2}
+.premium-status{font-size:11px;line-height:1.5;color:#b9c3d2;min-height:18px;margin-top:10px}
+.premium-status.error{color:#ff9b9b}.premium-status.ok{color:#9ee6b8}
+.premium-lock{padding:13px;border:1px dashed #806c3c;border-radius:11px;color:#e6d19b;font-size:12px;line-height:1.5}
+@media(max-width:850px){.premium-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.premium-editor-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.premium-grid{grid-template-columns:1fr 1fr}.premium-art{height:105px}.premium-card-copy{padding:8px}.premium-form-row{grid-template-columns:1fr}}
+
 </style></head>
 <body>
 <header class="top"><div class="brand">MAENG<span> OVERLAY</span> STUDIO</div><div class="tag">BETA • CREATOR TOOLS</div></header>
@@ -26,10 +93,10 @@ main{max-width:1240px;margin:32px auto;padding:0 22px}.intro{display:flex;justif
 <h2>01 / Pilih desain overlay</h2>
 <div class="themes" id="themes">
 <button class="theme active" data-theme="red" style="--c:#ff3030"><div class="swatch"></div><small>Red Cyber</small></button>
-<button class="theme is-locked" data-theme="gold" style="--c:#e8bd54"><div class="swatch"></div><small>Gold Lux</small></button>
-<button class="theme is-locked" data-theme="neon" style="--c:#9a64ff"><div class="swatch"></div><small>Neon</small></button>
+<button class="theme" data-theme="gold" style="--c:#e8bd54"><div class="swatch"></div><small>Gold Lux</small></button>
+<button class="theme" data-theme="neon" style="--c:#9a64ff"><div class="swatch"></div><small>Neon</small></button>
 <button class="theme" data-theme="clean" style="--c:#e8edf5"><div class="swatch"></div><small>Clean</small></button>
-<button class="theme is-locked" data-theme="horror" style="--c:#a90020"><div class="swatch"></div><small>Horror</small></button>
+<button class="theme" data-theme="horror" style="--c:#a90020"><div class="swatch"></div><small>Horror</small></button>
 </div>
 <div class="field"><label for="streamer">NAMA STREAMER / CHANNEL</label><input id="streamer" type="text" maxlength="24" value="MAENGFT"></div>
 <div class="row"><div class="field"><label for="accent">WARNA AKSEN</label><div class="colorline"><input id="accent" type="color" value="#ff3030"><span id="hex">#FF3030</span></div></div><div class="field"><label for="logoFile">UPLOAD LOGO (PNG/JPG)</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp"></div></div>
@@ -50,8 +117,47 @@ main{max-width:1240px;margin:32px auto;padding:0 22px}.intro{display:flex;justif
 <div class="actions"><button class="secondary" id="test">Putar preview scene</button><button class="secondary" id="fullscreen">Layar penuh</button></div>
 <div class="premium"><div><strong>✦ CREATOR PLUS</strong><p>Konsep premium: tema eksklusif, simpan beberapa preset, dan scene tambahan.</p></div><span class="tag">PREMIUM</span></div>
 </section></div>
+
+<section class="panel premium-library" id="premiumLibrary">
+  <div class="premium-intro"><div><h2 style="margin:0 0 6px">03 / Premium Overlay Vault</h2><p class="section-note" style="margin:0">Lima identitas visual eksklusif. Pilih desain, atur detail, lalu simpan link Browser Source ke akunmu.</p></div><span class="tag">5 EXCLUSIVE DESIGNS</span></div>
+  <div class="premium-grid" id="premiumGrid">
+    <button class="premium-card" type="button" data-overlay="aurora"><div class="premium-art"><span class="art-word">AURORA<br>FLOW</span></div><div class="premium-card-copy"><strong>01 · Aurora Flow</strong><small>Atmosfer aurora, cahaya organik, dan nuansa kosmik.</small></div></button>
+    <button class="premium-card" type="button" data-overlay="monolith"><div class="premium-art"><span class="art-word">MONOLITH</span></div><div class="premium-card-copy"><strong>02 · Monolith</strong><small>Editorial mewah, garis arsitektural, dan serif elegan.</small></div></button>
+    <button class="premium-card" type="button" data-overlay="racer"><div class="premium-art"><span class="art-word">TURBO<br>SHIFT</span></div><div class="premium-card-copy"><strong>03 · Turbo Shift</strong><small>Energi motorsport, diagonal cepat, dan aksen berani.</small></div></button>
+    <button class="premium-card" type="button" data-overlay="botanical"><div class="premium-art"><span class="art-word">WILD<br>GARDEN</span></div><div class="premium-card-copy"><strong>04 · Wild Garden</strong><small>Organik, tenang, natural, dengan detail botani.</small></div></button>
+    <button class="premium-card" type="button" data-overlay="holo"><div class="premium-art"><span class="art-word">HOLO<br>WAVE</span></div><div class="premium-card-copy"><strong>05 · Holo Wave</strong><small>Futuristik holografik dengan lapisan cahaya digital.</small></div></button>
+  </div>
+  <div class="premium-editor" id="premiumEditor">
+    <div class="premium-lock" id="premiumLock">🔒 Lima desain ini khusus member Premium. Login dan aktifkan paket Premium untuk membuat serta membuka kembali link overlay.</div>
+    <div id="premiumControls" class="hidden">
+      <div class="premium-editor-grid">
+        <div>
+          <div class="premium-form-row">
+            <div class="premium-form-field"><label for="premiumName">NAMA CHANNEL</label><input id="premiumName" maxlength="24" value="MAENG CREATOR"></div>
+            <div class="premium-form-field"><label for="premiumAccent">WARNA AKSEN</label><input id="premiumAccent" type="color" value="#67f5d0"></div>
+          </div>
+          <div class="premium-form-row">
+            <div class="premium-form-field"><label for="premiumScene">SCENE</label><select id="premiumScene"><option value="starting">Starting soon</option><option value="live">Live stream</option><option value="brb">Be right back</option><option value="ending">Stream ended</option></select></div>
+            <div class="premium-form-field"><label for="premiumSubtitle">TEKS TAMBAHAN</label><input id="premiumSubtitle" maxlength="55" value="Your next chapter starts here"></div>
+          </div>
+          <div class="premium-form-field"><label for="premiumLogo">LOGO (OPSIONAL)</label><input id="premiumLogo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+          <div class="actions"><button class="primary" type="button" id="savePremiumOverlay">Simpan & buat link ↗</button></div>
+          <p class="hint">Link disimpan di akunmu. Overlay Premium akan memeriksa status entitlement di Supabase saat dibuka.</p>
+        </div>
+        <div class="premium-preview" id="premiumPreview" data-style="aurora">
+          <div class="pv-brand" id="premiumPreviewBrand">MAENG CREATOR</div><div class="pv-time" id="premiumPreviewTime">00:00:00</div><img id="premiumPreviewLogo" class="premium-editor-logo" alt="" hidden>
+          <div class="pv-main"><div class="pv-kicker" id="premiumPreviewKicker">A NEW JOURNEY BEGINS</div><div class="pv-title" id="premiumPreviewTitle">START<br>SOON</div><div class="pv-sub" id="premiumPreviewSub">Your next chapter starts here</div></div>
+          <div class="pv-foot" id="premiumPreviewFoot">MAENG EXCLUSIVE EXPERIENCE</div>
+        </div>
+      </div>
+      <div class="premium-status" id="premiumStatus" aria-live="polite"></div>
+      <div class="premium-links"><strong style="font-size:12px">Link overlay tersimpan</strong><div id="premiumSavedLinks" class="hint">Memuat daftar link...</div></div>
+    </div>
+  </div>
+</section>
+
 <section class="panel membership" id="membership">
-  <h2>03 / Pilih paket MAENG</h2>
+  <h2>04 / Pilih paket MAENG</h2>
   <p class="section-note">Mulai gratis, upgrade kapan saja saat membutuhkan fitur kreator tambahan.</p>
   <div class="plans">
     <article class="plan"><small>PAKET PEMULA</small><strong>FREE</strong><div class="price">Rp0</div><ul><li>4 scene utama</li><li>Upload logo</li><li>Warna aksen dasar</li><li>Browser Source</li></ul><button class="secondary" type="button" disabled>Paket aktif untuk semua</button></article>
@@ -62,7 +168,7 @@ main{max-width:1240px;margin:32px auto;padding:0 22px}.intro{display:flex;justif
   <div class="notice" id="paymentNotice">Pembayaran transfer manual BCA tersedia untuk semua paket. Setelah login, pilih paket untuk melihat rekening dan mengirim bukti transfer. Premium aktif setelah admin memeriksa mutasi rekening.</div>
 </section>
 <section class="panel admin hidden" id="admin">
-  <div class="adminTop"><div><h2 style="margin:0 0 5px">04 / Dashboard Admin MAENG</h2><p class="section-note" style="margin:0">Pratinjau panel pemilik untuk memantau pendapatan langganan.</p></div><span class="tag">ADMIN PREVIEW</span></div>
+  <div class="adminTop"><div><h2 style="margin:0 0 5px">05 / Dashboard Admin MAENG</h2><p class="section-note" style="margin:0">Pratinjau panel pemilik untuk memantau pendapatan langganan.</p></div><span class="tag">ADMIN PREVIEW</span></div>
   <div class="adminGrid">
     <div class="stat"><small>Saldo tersedia</small><strong id="admin-balance">Belum tersedia</strong></div>
     <div class="stat"><small>Total transaksi berstatus paid</small><strong id="admin-revenue">Memuat...</strong></div>
@@ -87,8 +193,7 @@ const $=id=>document.getElementById(id);
 function update(){const name=$('streamer').value.trim()||'YOUR NAME';$('pbrand').innerHTML=esc(name.replace(/FT$/i,''))+'<span>'+(/FT$/i.test(name)?'FT':' LIVE')+'</span>';$('psub').textContent=$('subtitle').value;$('preview').style.setProperty('--accent',$('accent').value);$('hex').textContent=$('accent').value.toUpperCase();$('plogo').src=logoData;$('plogo').hidden=!logoData}
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function setScene(s){current=s;let d=scenes[s];$('pkicker').textContent=d[0];$('pheadline').innerHTML=d[1];$('pfoot').textContent=d[2];document.querySelectorAll('[data-scene]').forEach(b=>b.classList.toggle('active',b.dataset.scene===s))}
-document.querySelectorAll('.theme').forEach(b=>b.onclick=()=>{const premiumThemes=['gold','neon','horror'];if(premiumThemes.includes(b.dataset.theme)&&!window.maengAccess?.isPremium){$('toast').textContent='Tema '+b.querySelector('small').textContent+' khusus Premium. Pilih paket untuk membukanya.';$('membership').scrollIntoView({behavior:'smooth',block:'start'});return;}document.querySelectorAll('.theme').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('accent').value=themes[b.dataset.theme];update()});
-document.addEventListener('maeng:access-ready',e=>{const premium=Boolean(e.detail?.isPremium);document.querySelectorAll('.theme').forEach(b=>{const locked=['gold','neon','horror'].includes(b.dataset.theme)&&!premium;b.classList.toggle('is-locked',locked);b.setAttribute('aria-label',locked?b.querySelector('small').textContent+' khusus Premium':b.querySelector('small').textContent);});});
+document.querySelectorAll('.theme').forEach(b=>b.onclick=()=>{document.querySelectorAll('.theme').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('accent').value=themes[b.dataset.theme];update()});
 ['streamer','accent','subtitle'].forEach(id=>$(id).addEventListener('input',update));
 $('logoFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{logoData=r.result;update()};r.readAsDataURL(f)};
 document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>setScene(b.dataset.scene));

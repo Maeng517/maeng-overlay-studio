@@ -1,9 +1,13 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
 import { initPayments } from "./payments.js";
+import { initPremiumOverlays, loadPremiumOverlayRoute } from "./premium-overlays.js";
 
 // Halaman Browser Source harus tetap dapat dibuka tanpa login.
-if (!new URLSearchParams(location.search).has("overlay")) {
+const routeParams = new URLSearchParams(location.search);
+if (routeParams.has("premium_overlay")) {
+  await loadPremiumOverlayRoute();
+} else if (!routeParams.has("overlay")) {
   const configured =
     SUPABASE_URL.startsWith("https://") &&
     !SUPABASE_URL.includes("PASTE_") &&
@@ -200,85 +204,77 @@ if (!new URLSearchParams(location.search).has("overlay")) {
     }
 
     async function showStudio(user) {
-      // Admin role is trusted only from Supabase app_metadata.
+      // app_metadata dikelola oleh admin/server, bukan oleh pengguna biasa.
+      // Role di sini mengatur tampilan; akses data tetap harus dilindungi RLS di Supabase.
       const isAdmin = user?.app_metadata?.role === "admin";
+      // UI state is derived from the server-managed entitlement; RLS/RPC remains
+      // the actual security boundary for saved premium overlay links.
+      let hasPremium = isAdmin;
       let entitlement = null;
-      let entitlementError = null;
       if (!isAdmin) {
-        const result = await supabase.from("maeng_entitlements")
-          .select("plan_code,active_until,updated_at")
-          .eq("user_id", user.id).maybeSingle();
-        entitlement = result.data;
-        entitlementError = result.error;
+        const { data, error } = await supabase
+          .from("maeng_entitlements")
+          .select("plan_code,active_until")
+          .eq("user_id", user.id)
+          .maybeSingle();
+        if (!error && data && (!data.active_until || new Date(data.active_until).getTime() > Date.now())) {
+          hasPremium = true;
+          entitlement = data;
+        }
+      } else {
+        entitlement = { plan_code: "premium_lifetime", active_until: null };
       }
-      const activeUntil = entitlement?.active_until ? new Date(entitlement.active_until) : null;
-      const isPremium = isAdmin || Boolean(entitlement && (!activeUntil || activeUntil.getTime() > Date.now()));
-      const access = {
-        isAdmin,
-        isPremium,
-        planCode: isAdmin ? "premium_lifetime" : (isPremium ? entitlement.plan_code : "free"),
-        activeUntil: isAdmin ? null : (isPremium ? entitlement.active_until : null)
-      };
-      window.maengAccess = access;
-      document.documentElement.dataset.maengPremium = access.planCode;
-      document.documentElement.dataset.maengAdmin = String(isAdmin);
-      document.body.classList.toggle("maeng-premium-active", isPremium);
-      document.body.classList.toggle("maeng-admin-active", isAdmin);
-      document.dispatchEvent(new CustomEvent("maeng:access-ready", { detail: access }));
-
-      const premiumTag = document.querySelector(".premium .tag");
-      if (premiumTag) premiumTag.textContent = isAdmin ? "ADMIN • PREMIUM LIFETIME" : isPremium ? "PREMIUM AKTIF" : "UPGRADE PREMIUM";
-      const paymentNotice = document.getElementById("paymentNotice");
-      if (paymentNotice) {
-        if (isAdmin) paymentNotice.textContent = "Akun Admin — Premium Lifetime aktif. Overlay pribadi hanya tersedia untuk akun admin.";
-        else if (isPremium) paymentNotice.textContent = `Premium aktif${activeUntil ? ` sampai ${activeUntil.toLocaleString("id-ID")}` : " selamanya"}. Semua tema Premium sudah terbuka.`;
-        else paymentNotice.textContent = entitlementError
-          ? "Status Premium belum dapat diperiksa. Fitur Premium tetap terkunci sampai koneksi entitlement pulih."
-          : "Akun Free aktif. Tema Red Cyber dan Clean tersedia gratis. Upgrade Premium untuk membuka Gold Lux, Neon, dan Horror.";
+      if (hasPremium) {
+        document.documentElement.dataset.maengPremium = entitlement?.plan_code || "active";
+        document.body.classList.add("maeng-premium-active");
+      } else {
+        delete document.documentElement.dataset.maengPremium;
+        document.body.classList.remove("maeng-premium-active");
+      }
+      if (isAdmin) {
+        document.documentElement.dataset.maengAdmin = "true";
+        document.body.classList.add("maeng-admin-active");
+        const premiumTag = document.querySelector(".premium .tag");
+        if (premiumTag) premiumTag.textContent = "ADMIN • PREMIUM LIFETIME";
       }
       initPayments(supabase, user);
+      initPremiumOverlays(supabase, user, { hasPremium, isAdmin });
       if (isAdmin) await loadAdminDashboard(supabase);
       const adminPanel = document.getElementById("admin");
+
+      // Sembunyikan panel secara default untuk semua akun non-admin.
       if (adminPanel) {
         adminPanel.classList.toggle("hidden", !isAdmin);
         const adminTag = adminPanel.querySelector(".adminTop .tag");
-        if (adminTag && isAdmin) adminTag.textContent = "ADMIN AKTIF";
+        if (adminTag && isAdmin) {
+          adminTag.textContent = "ADMIN AKTIF";
+        }
       }
 
       gate.remove();
-      let bar = document.getElementById("maeng-auth-bar");
-      if (!bar) {
-        bar = document.createElement("div");
-        bar.id = "maeng-auth-bar";
-        bar.style.cssText = "position:relative;z-index:20;padding:10px 5vw;background:#111722;border-bottom:1px solid #30394a;justify-content:flex-end";
-        const email = document.createElement("span");
-        email.className = "maeng-auth-user";
-        email.textContent = user.email || "Pengguna login";
-        const logout = document.createElement("button");
-        logout.type = "button";
-        logout.textContent = "Logout";
-        logout.style.cssText = "border:0;border-radius:9px;padding:9px 13px;font-weight:750;cursor:pointer";
-        logout.addEventListener("click", async () => {
-          logout.disabled = true;
-          const { error } = await supabase.auth.signOut();
-          if (error) { alert("Logout gagal: " + error.message); logout.disabled = false; }
-          else location.reload();
-        });
-        bar.append(email, logout);
-        document.body.insertBefore(bar, document.body.firstChild);
-      }
-      let badge = document.getElementById("maeng-membership-badge");
-      if (!badge) { badge = document.createElement("strong"); badge.id = "maeng-membership-badge"; bar.insertBefore(badge, bar.lastElementChild); }
-      badge.textContent = isAdmin ? "ADMIN • PREMIUM LIFETIME" : isPremium ? "PREMIUM AKTIF" : "FREE MEMBER";
-      badge.style.cssText = `font-size:11px;padding:7px 10px;border-radius:999px;background:${isPremium ? "#473719" : "#253044"};color:${isPremium ? "#f2cf72" : "#c8d2e0"}`;
-      if (isAdmin && !document.getElementById("maeng-private-overlay-link")) {
-        const link = document.createElement("a");
-        link.id = "maeng-private-overlay-link";
-        link.href = "./overlay.html";
-        link.textContent = "Overlay Pribadi MAENGFT";
-        link.style.cssText = "color:#f2cf72;font-size:12px;font-weight:800;text-decoration:none;padding:8px";
-        bar.insertBefore(link, badge);
-      }
+      if (document.getElementById("maeng-auth-bar")) return;
+      const bar = document.createElement("div");
+      bar.id = "maeng-auth-bar";
+      bar.style.cssText = "position:relative;z-index:20;padding:10px 5vw;background:#111722;border-bottom:1px solid #30394a;justify-content:flex-end";
+      const email = document.createElement("span");
+      email.className = "maeng-auth-user";
+      email.textContent = user.email || "Pengguna login";
+      const logout = document.createElement("button");
+      logout.type = "button";
+      logout.textContent = "Logout";
+      logout.style.cssText = "border:0;border-radius:9px;padding:9px 13px;font-weight:750;cursor:pointer";
+      logout.addEventListener("click", async () => {
+        logout.disabled = true;
+        const { error } = await supabase.auth.signOut();
+        if (error) {
+          alert("Logout gagal: " + error.message);
+          logout.disabled = false;
+        } else {
+          location.reload();
+        }
+      });
+      bar.append(email, logout);
+      document.body.insertBefore(bar, document.body.firstChild);
     }
 
     const { data: { session } } = await supabase.auth.getSession();

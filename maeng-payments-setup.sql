@@ -156,8 +156,63 @@ on conflict (user_id) do update
 set plan_code = 'premium_lifetime', active_until = null, updated_at = now();
 
 
--- Browser-client privileges required by the RLS policies above. RLS still
--- restricts rows and columns through policies/triggers; these grants alone
--- do not bypass RLS.
-grant select, insert, update on public.transactions to authenticated;
-grant select on public.maeng_entitlements to authenticated;
+-- MAENG PREMIUM OVERLAY VAULT
+-- Each saved overlay receives an opaque UUID URL. Public viewers can only
+-- retrieve it through the RPC below, which re-checks the current entitlement.
+create table if not exists public.maeng_overlay_configs (
+  public_token uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  overlay_key text not null check (overlay_key in ('aurora','monolith','racer','botanical','holo')),
+  config jsonb not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.maeng_overlay_configs enable row level security;
+
+drop policy if exists "Members read own premium overlays" on public.maeng_overlay_configs;
+create policy "Members read own premium overlays" on public.maeng_overlay_configs
+for select to authenticated using (auth.uid() = user_id);
+
+drop policy if exists "Premium members create own overlays" on public.maeng_overlay_configs;
+create policy "Premium members create own overlays" on public.maeng_overlay_configs
+for insert to authenticated
+with check (
+  auth.uid() = user_id
+  and exists (
+    select 1 from public.maeng_entitlements e
+    where e.user_id = auth.uid()
+      and (e.active_until is null or e.active_until > now())
+  )
+);
+
+drop policy if exists "Members delete own premium overlays" on public.maeng_overlay_configs;
+create policy "Members delete own premium overlays" on public.maeng_overlay_configs
+for delete to authenticated using (auth.uid() = user_id);
+
+grant select, insert, delete on public.maeng_overlay_configs to authenticated;
+
+create or replace function public.maeng_get_premium_overlay(p_token uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  payload jsonb;
+begin
+  select jsonb_build_object(
+    'overlay_key', c.overlay_key,
+    'config', c.config
+  )
+  into payload
+  from public.maeng_overlay_configs c
+  join public.maeng_entitlements e on e.user_id = c.user_id
+  where c.public_token = p_token
+    and (e.active_until is null or e.active_until > now());
+
+  return payload;
+end;
+$$;
+
+revoke all on function public.maeng_get_premium_overlay(uuid) from public;
+grant execute on function public.maeng_get_premium_overlay(uuid) to anon, authenticated;
