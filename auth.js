@@ -114,51 +114,164 @@ if (!new URLSearchParams(location.search).has("overlay")) {
       }
     });
 
+    const rupiah = (value) => new Intl.NumberFormat("id-ID", {
+      style: "currency", currency: "IDR", maximumFractionDigits: 0
+    }).format(Number(value) || 0);
+
+    function setAdminStatus(text, isError = false) {
+      const status = document.getElementById("adminDataStatus");
+      if (status) {
+        status.textContent = text;
+        status.style.color = isError ? "#ffb4a8" : "#a7f3c2";
+      }
+    }
+
+    async function loadAdminData() {
+      const revenueEl = document.getElementById("adminRevenue");
+      const buyersEl = document.getElementById("adminBuyers");
+      if (!revenueEl || !buyersEl) return;
+
+      setAdminStatus("Mengambil transaksi terverifikasi dari Supabase...");
+      const paid = [];
+      const pageSize = 1000;
+      for (let from = 0; ; from += pageSize) {
+        const { data, error } = await supabase
+          .from("transactions")
+          .select("user_id,amount")
+          .eq("status", "paid")
+          .range(from, from + pageSize - 1);
+        if (error) {
+          revenueEl.textContent = "Tidak tersedia";
+          buyersEl.textContent = "Tidak tersedia";
+          setAdminStatus("Gagal membaca transaksi: " + error.message, true);
+          return;
+        }
+        paid.push(...(data || []));
+        if (!data || data.length < pageSize) break;
+      }
+
+      const total = paid.reduce((sum, row) => sum + Number(row.amount || 0), 0);
+      const buyers = new Set(paid.map((row) => row.user_id).filter(Boolean));
+      revenueEl.textContent = rupiah(total);
+      buyersEl.textContent = String(buyers.size);
+      setAdminStatus(`Data dimuat: ${paid.length} catatan transaksi berstatus paid. Status paid belum diverifikasi payment gateway karena webhook belum terpasang.`);
+    }
+
+    function renderTransactions(rows) {
+      const container = document.getElementById("adminTransactions");
+      if (!container) return;
+      container.replaceChildren();
+      container.classList.remove("hidden");
+
+      if (!rows.length) {
+        container.textContent = "Belum ada transaksi di database.";
+        return;
+      }
+
+      const table = document.createElement("table");
+      table.style.cssText = "width:100%;border-collapse:collapse;font-size:12px;text-align:left";
+      const headers = ["Tanggal", "Status", "Nominal"];
+      const thead = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      headers.forEach((label) => {
+        const th = document.createElement("th");
+        th.textContent = label;
+        th.style.cssText = "padding:9px;border-bottom:1px solid #394456;color:#aeb8c8";
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        const date = new Date(row.created_at).toLocaleString("id-ID");
+        [date, row.status, rupiah(row.amount)].forEach((value) => {
+          const td = document.createElement("td");
+          td.textContent = value;
+          td.style.cssText = "padding:9px;border-bottom:1px solid #293345;color:#e1e6ef";
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      container.appendChild(table);
+    }
+
+    async function showTransactions() {
+      const button = document.getElementById("transactions");
+      const container = document.getElementById("adminTransactions");
+      if (!button || !container) return;
+      button.disabled = true;
+      button.textContent = "Memuat...";
+      const { data, error } = await supabase
+        .from("transactions")
+        .select("id,user_id,amount,status,created_at,provider_reference")
+        .order("created_at", { ascending: false })
+        .limit(50);
+      button.disabled = false;
+      button.textContent = "Muat riwayat transaksi";
+      if (error) {
+        setAdminStatus("Gagal memuat riwayat: " + error.message, true);
+        return;
+      }
+      renderTransactions(data || []);
+      setAdminStatus(`${(data || []).length} transaksi terbaru ditampilkan.`);
+    }
+
     async function showStudio(user) {
-      // app_metadata dikelola oleh admin/server, bukan oleh pengguna biasa.
-      // Role di sini mengatur tampilan; akses data tetap harus dilindungi RLS di Supabase.
+      // app_metadata dikelola oleh admin/server; RLS tetap menjadi batas keamanan data.
       const isAdmin = user?.app_metadata?.role === "admin";
       const adminPanel = document.getElementById("admin");
 
-      // Sembunyikan panel secara default untuk semua akun non-admin.
       if (adminPanel) {
         adminPanel.classList.toggle("hidden", !isAdmin);
         const adminTag = adminPanel.querySelector(".adminTop .tag");
-        if (adminTag && isAdmin) {
-          adminTag.textContent = "ADMIN AKTIF";
-        }
+        if (adminTag) adminTag.textContent = isAdmin ? "ADMIN AKTIF" : "ADMIN";
       }
 
       gate.remove();
-      if (document.getElementById("maeng-auth-bar")) return;
-      const bar = document.createElement("div");
-      bar.id = "maeng-auth-bar";
-      bar.style.cssText = "position:relative;z-index:20;padding:10px 5vw;background:#111722;border-bottom:1px solid #30394a;justify-content:flex-end";
-      const email = document.createElement("span");
-      email.className = "maeng-auth-user";
-      email.textContent = user.email || "Pengguna login";
-      const logout = document.createElement("button");
-      logout.type = "button";
-      logout.textContent = "Logout";
-      logout.style.cssText = "border:0;border-radius:9px;padding:9px 13px;font-weight:750;cursor:pointer";
-      logout.addEventListener("click", async () => {
-        logout.disabled = true;
-        const { error } = await supabase.auth.signOut();
-        if (error) {
-          alert("Logout gagal: " + error.message);
-          logout.disabled = false;
-        } else {
-          location.reload();
-        }
-      });
-      bar.append(email, logout);
-      document.body.insertBefore(bar, document.body.firstChild);
+      if (!document.getElementById("maeng-auth-bar")) {
+        const bar = document.createElement("div");
+        bar.id = "maeng-auth-bar";
+        bar.style.cssText = "position:relative;z-index:20;padding:10px 5vw;background:#111722;border-bottom:1px solid #30394a;justify-content:flex-end";
+        const email = document.createElement("span");
+        email.className = "maeng-auth-user";
+        email.textContent = user.email || "Pengguna login";
+        const logout = document.createElement("button");
+        logout.type = "button";
+        logout.textContent = "Logout";
+        logout.style.cssText = "border:0;border-radius:9px;padding:9px 13px;font-weight:750;cursor:pointer";
+        logout.addEventListener("click", async () => {
+          logout.disabled = true;
+          const { error } = await supabase.auth.signOut();
+          if (error) {
+            alert("Logout gagal: " + error.message);
+            logout.disabled = false;
+          } else {
+            location.reload();
+          }
+        });
+        bar.append(email, logout);
+        document.body.insertBefore(bar, document.body.firstChild);
+      }
+
+      if (isAdmin) {
+        await loadAdminData();
+        const transactionsButton = document.getElementById("transactions");
+        if (transactionsButton) transactionsButton.onclick = showTransactions;
+        const withdrawButton = document.getElementById("withdraw");
+        if (withdrawButton) withdrawButton.onclick = () => {
+          alert("Pencairan belum diaktifkan. Tunggu integrasi payment gateway, ledger saldo, dan verifikasi rekening.");
+        };
+      }
     }
 
     const { data: { session } } = await supabase.auth.getSession();
     if (session?.user) await showStudio(session.user);
     supabase.auth.onAuthStateChange((_event, sessionNow) => {
       if (sessionNow?.user) showStudio(sessionNow.user);
+      else location.reload();
     });
   }
 }

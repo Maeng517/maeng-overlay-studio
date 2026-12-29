@@ -64,12 +64,14 @@ main{max-width:1240px;margin:32px auto;padding:0 22px}.intro{display:flex;justif
 <section class="panel admin hidden" id="admin">
   <div class="adminTop"><div><h2 style="margin:0 0 5px">04 / Dashboard Admin MAENG</h2><p class="section-note" style="margin:0">Pratinjau panel pemilik untuk memantau pendapatan langganan.</p></div><span class="tag">ADMIN PREVIEW</span></div>
   <div class="adminGrid">
-    <div class="stat"><small>Saldo tersedia</small><strong>Rp0</strong></div>
-    <div class="stat"><small>Total pendapatan</small><strong>Rp0</strong></div>
-    <div class="stat"><small>Pelanggan Premium</small><strong>0</strong></div>
+    <div class="stat"><small>Saldo tersedia</small><strong id="adminBalance">Belum tersedia</strong></div>
+    <div class="stat"><small>Total transaksi berstatus paid</small><strong id="adminRevenue">Memuat...</strong></div>
+    <div class="stat"><small>Pembeli dengan transaksi berhasil</small><strong id="adminBuyers">Memuat...</strong></div>
   </div>
-  <div class="adminTools"><button class="secondary" id="transactions">Riwayat transaksi</button><button class="secondary" id="withdraw">Ajukan pencairan</button></div>
-  <div class="notice">Data di atas hanya tampilan awal, bukan saldo sungguhan. Saldo asli harus dihitung dari transaksi terverifikasi di server. Pencairan baru dapat diaktifkan setelah akun merchant dan rekening tujuan diverifikasi oleh penyedia pembayaran.</div>
+  <div class="adminTools"><button class="secondary" id="transactions" type="button">Muat riwayat transaksi</button><button class="secondary" id="withdraw" type="button">Ajukan pencairan</button></div>
+  <p class="hint" id="adminDataStatus" role="status">Menunggu data dari Supabase...</p>
+  <div id="adminTransactions" class="hidden" style="overflow-x:auto;margin-top:12px"></div>
+  <div class="notice">Angka pendapatan dihitung dari catatan transaksi berstatus paid di Supabase, belum membuktikan pembayaran gateway sudah diterima. Saldo yang bisa dicairkan belum dihitung karena belum ada ledger dan integrasi payment gateway/webhook. Jangan menerima pembayaran sungguhan atau memproses pencairan sebelum backend pembayaran dan verifikasi webhook dipasang.</div>
 </section>
 </main>
 <script>
