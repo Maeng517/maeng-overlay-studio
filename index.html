@@ -55,11 +55,11 @@ main{max-width:1240px;margin:32px auto;padding:0 22px}.intro{display:flex;justif
   <p class="section-note">Mulai gratis, upgrade kapan saja saat membutuhkan fitur kreator tambahan.</p>
   <div class="plans">
     <article class="plan"><small>PAKET PEMULA</small><strong>FREE</strong><div class="price">Rp0</div><ul><li>4 scene utama</li><li>Upload logo</li><li>Warna aksen dasar</li><li>Browser Source</li></ul><button class="secondary" type="button" disabled>Paket aktif untuk semua</button></article>
-    <article class="plan featured"><small>PALING POPULER</small><strong>PREMIUM 1 BULAN</strong><div class="price">Rp20.000</div><ul><li>Semua fitur Free</li><li>Tema dan efek eksklusif</li><li>Simpan beberapa preset</li><li>Tanpa watermark</li></ul><button class="primary upgrade" data-plan="Premium 1 bulan — Rp20.000">Pilih Premium</button></article>
-    <article class="plan"><small>LEBIH HEMAT</small><strong>PREMIUM 3 BULAN</strong><div class="price">Rp50.000</div><ul><li>Semua fitur Premium</li><li>Akses selama 3 bulan</li><li>Hemat dibanding bulanan</li><li>Prioritas fitur baru</li></ul><button class="secondary upgrade" data-plan="Premium 3 bulan — Rp50.000">Pilih paket</button></article>
-    <article class="plan"><small>AKSES PANJANG</small><strong>PREMIUM LIFETIME</strong><div class="price">Rp200.000</div><ul><li>Semua fitur Premium</li><li>Akses sekali bayar</li><li>Tidak perlu perpanjang</li><li>Update fitur sesuai ketentuan</li></ul><button class="secondary upgrade" data-plan="Premium Lifetime — Rp200.000">Pilih paket</button></article>
+    <article class="plan featured"><small>PALING POPULER</small><strong>PREMIUM 1 BULAN</strong><div class="price">Rp20.000</div><ul><li>Semua fitur Free</li><li>Tema dan efek eksklusif</li><li>Simpan beberapa preset</li><li>Tanpa watermark</li></ul><button class="primary upgrade" data-plan="Premium 1 bulan — Rp20.000" data-plan-code="premium_1_month">Pilih Premium</button></article>
+    <article class="plan"><small>LEBIH HEMAT</small><strong>PREMIUM 3 BULAN</strong><div class="price">Rp50.000</div><ul><li>Semua fitur Premium</li><li>Akses selama 3 bulan</li><li>Hemat dibanding bulanan</li><li>Prioritas fitur baru</li></ul><button class="secondary upgrade" data-plan="Premium 3 bulan — Rp50.000" data-plan-code="premium_3_months">Pilih paket</button></article>
+    <article class="plan"><small>AKSES PANJANG</small><strong>PREMIUM LIFETIME</strong><div class="price">Rp200.000</div><ul><li>Semua fitur Premium</li><li>Akses sekali bayar</li><li>Tidak perlu perpanjang</li><li>Update fitur sesuai ketentuan</li></ul><button class="secondary upgrade" data-plan="Premium Lifetime — Rp200.000" data-plan-code="premium_lifetime">Pilih paket</button></article>
   </div>
-  <div class="notice" id="paymentNotice">Mode prototipe: tombol paket belum memproses pembayaran. Integrasi payment gateway, verifikasi webhook, dan aktivasi langganan perlu dipasang di backend sebelum menerima uang sungguhan.</div>
+  <div class="notice" id="paymentNotice">Pembayaran transfer manual BCA tersedia untuk semua paket. Setelah login, pilih paket untuk melihat rekening dan mengirim bukti transfer. Premium aktif setelah admin memeriksa mutasi rekening.</div>
 </section>
 <section class="panel admin hidden" id="admin">
   <div class="adminTop"><div><h2 style="margin:0 0 5px">04 / Dashboard Admin MAENG</h2><p class="section-note" style="margin:0">Pratinjau panel pemilik untuk memantau pendapatan langganan.</p></div><span class="tag">ADMIN PREVIEW</span></div>
@@ -93,7 +93,7 @@ $('logoFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileRe
 document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>setScene(b.dataset.scene));
 $('reset').onclick=()=>{$('streamer').value='MAENGFT';$('subtitle').value='Prepare for the next level';$('accent').value='#ff3030';logoData='';$('logoFile').value='';document.querySelectorAll('.theme').forEach(x=>x.classList.toggle('active',x.dataset.theme==='red'));setScene('starting');update();$('toast').textContent='Pengaturan dikembalikan.'};
 $('test').onclick=()=>{let seq=['starting','live','brb','ending'];let i=seq.indexOf(current);setScene(seq[(i+1)%seq.length])};
-document.querySelectorAll('.upgrade').forEach(b=>b.onclick=()=>{$('paymentNotice').textContent='Paket dipilih: '+b.dataset.plan+'. Pembayaran belum aktif pada prototipe ini. Tahap berikutnya adalah menghubungkan checkout payment gateway dan webhook verifikasi di server.';$('paymentNotice').scrollIntoView({behavior:'smooth',block:'center'})});
+// Tombol paket ditangani oleh payments.js setelah pengguna login.
 $('withdraw').onclick=()=>alert('Pencairan saldo akan diaktifkan setelah integrasi payment gateway dan verifikasi rekening selesai.');
 $('fullscreen').onclick=()=>{$('preview').requestFullscreen?.()};
 function config(){return {name:$('streamer').value,accent:$('accent').value,subtitle:$('subtitle').value,scene:current,logo:logoData}}

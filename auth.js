@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+import { initPayments } from "./payments.js";
 
 // Halaman Browser Source harus tetap dapat dibuka tanpa login.
 if (!new URLSearchParams(location.search).has("overlay")) {
@@ -202,6 +203,16 @@ if (!new URLSearchParams(location.search).has("overlay")) {
       // app_metadata dikelola oleh admin/server, bukan oleh pengguna biasa.
       // Role di sini mengatur tampilan; akses data tetap harus dilindungi RLS di Supabase.
       const isAdmin = user?.app_metadata?.role === "admin";
+      // Admin receives permanent Premium access. The database migration also
+      // creates a lifetime entitlement; this client flag is for UI presentation.
+      if (isAdmin) {
+        document.documentElement.dataset.maengPremium = "lifetime";
+        document.documentElement.dataset.maengAdmin = "true";
+        document.body.classList.add("maeng-premium-active", "maeng-admin-active");
+        const premiumTag = document.querySelector(".premium .tag");
+        if (premiumTag) premiumTag.textContent = "ADMIN • PREMIUM LIFETIME";
+      }
+      initPayments(supabase, user);
       if (isAdmin) await loadAdminDashboard(supabase);
       const adminPanel = document.getElementById("admin");
 
