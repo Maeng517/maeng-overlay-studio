@@ -64,14 +64,19 @@ main{max-width:1240px;margin:32px auto;padding:0 22px}.intro{display:flex;justif
 <section class="panel admin hidden" id="admin">
   <div class="adminTop"><div><h2 style="margin:0 0 5px">04 / Dashboard Admin MAENG</h2><p class="section-note" style="margin:0">Pratinjau panel pemilik untuk memantau pendapatan langganan.</p></div><span class="tag">ADMIN PREVIEW</span></div>
   <div class="adminGrid">
-    <div class="stat"><small>Saldo tersedia</small><strong id="adminBalance">Belum tersedia</strong></div>
-    <div class="stat"><small>Total transaksi berstatus paid</small><strong id="adminRevenue">Memuat...</strong></div>
-    <div class="stat"><small>Pembeli dengan transaksi berhasil</small><strong id="adminBuyers">Memuat...</strong></div>
+    <div class="stat"><small>Saldo tersedia</small><strong id="admin-balance">Belum tersedia</strong></div>
+    <div class="stat"><small>Total transaksi berstatus paid</small><strong id="admin-revenue">Memuat...</strong></div>
+    <div class="stat"><small>Pembeli dengan transaksi berhasil</small><strong id="admin-buyers">Memuat...</strong></div>
   </div>
-  <div class="adminTools"><button class="secondary" id="transactions" type="button">Muat riwayat transaksi</button><button class="secondary" id="withdraw" type="button">Ajukan pencairan</button></div>
-  <p class="hint" id="adminDataStatus" role="status">Menunggu data dari Supabase...</p>
-  <div id="adminTransactions" class="hidden" style="overflow-x:auto;margin-top:12px"></div>
-  <div class="notice">Angka pendapatan dihitung dari catatan transaksi berstatus paid di Supabase, belum membuktikan pembayaran gateway sudah diterima. Saldo yang bisa dicairkan belum dihitung karena belum ada ledger dan integrasi payment gateway/webhook. Jangan menerima pembayaran sungguhan atau memproses pencairan sebelum backend pembayaran dan verifikasi webhook dipasang.</div>
+  <div class="adminTools"><button class="secondary" id="transactions">Muat riwayat transaksi</button><button class="secondary" id="withdraw">Ajukan pencairan</button></div>
+  <p class="hint" id="admin-data-status" aria-live="polite">Menunggu data dari Supabase...</p>
+  <div id="admin-history" class="hidden" style="margin-top:12px;overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:12px;text-align:left">
+      <thead><tr><th style="padding:9px;border-bottom:1px solid #30394a">Tanggal</th><th style="padding:9px;border-bottom:1px solid #30394a">User ID</th><th style="padding:9px;border-bottom:1px solid #30394a">Jumlah</th><th style="padding:9px;border-bottom:1px solid #30394a">Status</th></tr></thead>
+      <tbody id="admin-history-body"></tbody>
+    </table>
+  </div>
+  <div class="notice">Pendapatan diambil dari transaksi berstatus paid di Supabase, bukan konfirmasi langsung dari payment gateway. Saldo tersedia tetap dikunci karena belum ada ledger saldo dan proses payout terverifikasi. Jangan memproses pencairan sebelum backend pembayaran dan webhook aman tersedia.</div>
 </section>
 </main>
 <script>
@@ -89,7 +94,6 @@ document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>setScene(b.da
 $('reset').onclick=()=>{$('streamer').value='MAENGFT';$('subtitle').value='Prepare for the next level';$('accent').value='#ff3030';logoData='';$('logoFile').value='';document.querySelectorAll('.theme').forEach(x=>x.classList.toggle('active',x.dataset.theme==='red'));setScene('starting');update();$('toast').textContent='Pengaturan dikembalikan.'};
 $('test').onclick=()=>{let seq=['starting','live','brb','ending'];let i=seq.indexOf(current);setScene(seq[(i+1)%seq.length])};
 document.querySelectorAll('.upgrade').forEach(b=>b.onclick=()=>{$('paymentNotice').textContent='Paket dipilih: '+b.dataset.plan+'. Pembayaran belum aktif pada prototipe ini. Tahap berikutnya adalah menghubungkan checkout payment gateway dan webhook verifikasi di server.';$('paymentNotice').scrollIntoView({behavior:'smooth',block:'center'})});
-$('transactions').onclick=()=>alert('Riwayat transaksi akan tampil setelah database dan payment gateway terhubung.');
 $('withdraw').onclick=()=>alert('Pencairan saldo akan diaktifkan setelah integrasi payment gateway dan verifikasi rekening selesai.');
 $('fullscreen').onclick=()=>{$('preview').requestFullscreen?.()};
 function config(){return {name:$('streamer').value,accent:$('accent').value,subtitle:$('subtitle').value,scene:current,logo:logoData}}
