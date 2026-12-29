@@ -122,7 +122,7 @@ if (!new URLSearchParams(location.search).has("overlay")) {
 
       // Sembunyikan panel secara default untuk semua akun non-admin.
       if (adminPanel) {
-        adminPanel.hidden = !isAdmin;
+        adminPanel.classList.toggle("hidden", !isAdmin);
         const adminTag = adminPanel.querySelector(".adminTop .tag");
         if (adminTag && isAdmin) {
           adminTag.textContent = "ADMIN AKTIF";
